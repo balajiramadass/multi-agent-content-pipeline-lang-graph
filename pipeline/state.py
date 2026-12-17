@@ -8,3 +8,6 @@ class State(TypedDict):
   draft:str
   verdict:str
   feedback:str
+  revisions: int
+  status:str
+  

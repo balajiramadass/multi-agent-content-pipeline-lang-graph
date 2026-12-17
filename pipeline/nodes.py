@@ -66,7 +66,14 @@ def editor(state: State) -> dict:
     feedback = verdict.feedback.strip()
     if verdict.decision == "revise" and not feedback:
         feedback = "The editor asked for a revision but gave no details. Re-check every claim against the research notes and improve the structure."
-    return {"verdict": verdict.decision, "feedback": feedback}
+    revisions= state.get("revisions",0)+(1 if verdict.decision =="revise" else 0)
+    return {"verdict": verdict.decision, "feedback": feedback,"revisions":revisions}
+
+def finalize(state:State) -> dict:
+   status="approved" if state["verdict"]=="approve" else "needs_human_review"
+   return {"status":status}
+
+
 
   
 
